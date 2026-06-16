@@ -5,6 +5,7 @@ test.describe("REQ-0001-003/004/005 static exam flow", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "全国社工考试题库" })).toBeVisible();
     await expect(page.getByText("原创仿真题，不含官方真题原文")).toBeVisible();
+    await expect(page.getByText("当前为功能原型，题库为模板样例，不能当作正式备考题库")).toBeVisible();
     await expect(page.getByTestId("question-total")).toContainText(/\d+/);
 
     await page.locator(".hero").getByRole("button", { name: "开始模拟" }).click();

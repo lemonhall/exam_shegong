@@ -77,5 +77,6 @@ export const QUESTION_META = {
   total: QUESTION_BANK.length,
   years: YEAR_TAGS,
   optionLetters: LETTERS,
-  sourcePolicy: "原创仿真题，不含官方真题原文"
+  qualityStatus: "prototype-template-sample",
+  sourcePolicy: "原创仿真题，不含官方真题原文；当前为功能原型，题库为模板样例，不能当作正式备考题库"
 };

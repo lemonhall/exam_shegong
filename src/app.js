@@ -47,7 +47,7 @@ function renderShell() {
         <div class="hero__content">
           <p class="eyebrow">2024-2026 备考区间</p>
           <h1>全国社工考试题库</h1>
-          <p class="hero__copy">原创仿真题，不含官方真题原文。题库随静态站发布，错题、收藏、进度保存在你的浏览器 localStorage。</p>
+          <p class="hero__copy">原创仿真题，不含官方真题原文。当前为功能原型，题库为模板样例，不能当作正式备考题库。题库随静态站发布，错题、收藏、进度保存在你的浏览器 localStorage。</p>
           <div class="hero__actions">
             <button class="primary" type="button" data-action="mock">开始模拟</button>
             <button class="secondary" type="button" data-action="practice">进入练习</button>
@@ -56,7 +56,7 @@ function renderShell() {
         <div class="metrics" aria-label="题库概览">
           <div>
             <strong data-testid="question-total">${QUESTION_META.total}</strong>
-            <span>道仿真题</span>
+            <span>道模板样例题</span>
           </div>
           <div>
             <strong>${QUESTION_META.years.join("/")}</strong>

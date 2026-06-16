@@ -1,10 +1,16 @@
 import { describe, expect, test } from "vitest";
-import { QUESTION_BANK } from "../../src/data/questionBank.js";
+import { QUESTION_BANK, QUESTION_META } from "../../src/data/questionBank.js";
 
 describe("REQ-0001-002 question bank", () => {
   test("contains at least 1000 structured original simulation questions", () => {
     expect(QUESTION_BANK.length).toBeGreaterThanOrEqual(1000);
     expect(QUESTION_BANK.every((q) => q.originality === "original-simulation")).toBe(true);
+  });
+
+  test("declares generated prototype status instead of claiming audited exam-bank quality", () => {
+    expect(QUESTION_META.qualityStatus).toBe("prototype-template-sample");
+    expect(QUESTION_META.sourcePolicy).toContain("模板样例");
+    expect(QUESTION_META.sourcePolicy).toContain("不能当作正式备考题库");
   });
 
   test("has unique ids and required fields", () => {
