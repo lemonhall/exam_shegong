@@ -1,0 +1,21 @@
+{
+  "name": "exam-shegong",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:e2e": "node scripts/run-e2e.js",
+    "validate:questions": "node scripts/validate-question-bank.js",
+    "verify": "npm run validate:questions && npm run test:unit && npm run build && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0"
+  }
+}
