@@ -10,8 +10,11 @@
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:e2e": "node scripts/run-e2e.js",
+    "generate:v2-bank": "node scripts/generate-v2-question-bank.js",
+    "validate:sources": "node scripts/validate-source-refs.js",
+    "validate:quality": "node scripts/validate-question-quality.js",
     "validate:questions": "node scripts/validate-question-bank.js",
-    "verify": "npm run validate:questions && npm run test:unit && npm run build && npm run test:e2e"
+    "verify": "npm run validate:sources && npm run validate:questions && npm run validate:quality && npm run test:unit && npm run build && npm run test:e2e"
   },
   "devDependencies": {
     "@playwright/test": "^1.54.0",

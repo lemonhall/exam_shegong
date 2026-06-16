@@ -47,7 +47,7 @@ function renderShell() {
         <div class="hero__content">
           <p class="eyebrow">2024-2026 备考区间</p>
           <h1>全国社工考试题库</h1>
-          <p class="hero__copy">原创仿真题，不含官方真题原文。当前为功能原型，题库为模板样例，不能当作正式备考题库。题库随静态站发布，错题、收藏、进度保存在你的浏览器 localStorage。</p>
+          <p class="hero__copy">原创改写候选题，不含官方真题原文。每题绑定参考原题锚点；当前未完成人工审定，不能当作正式备考题库。错题、收藏、进度保存在你的浏览器 localStorage。</p>
           <div class="hero__actions">
             <button class="primary" type="button" data-action="mock">开始模拟</button>
             <button class="secondary" type="button" data-action="practice">进入练习</button>
@@ -56,11 +56,11 @@ function renderShell() {
         <div class="metrics" aria-label="题库概览">
           <div>
             <strong data-testid="question-total">${QUESTION_META.total}</strong>
-            <span>道模板样例题</span>
+            <span>道候选题</span>
           </div>
           <div>
-            <strong>${QUESTION_META.years.join("/")}</strong>
-            <span>年份标签</span>
+            <strong>${QUESTION_META.sourceRefTotal}</strong>
+            <span>参考锚点</span>
           </div>
           <div>
             <strong>本机</strong>
@@ -119,6 +119,7 @@ function renderQuestion() {
         <span>${mode === "mock" ? "模拟考试" : "练习模式"}</span>
         <span>${currentIndex + 1} / ${activeSet.length}</span>
         <span>${question.level} · ${question.subject}</span>
+        <span>参考：${question.sourceRef}</span>
       </div>
       <h2>${question.stem}</h2>
       <div class="options">

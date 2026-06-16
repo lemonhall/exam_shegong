@@ -8,10 +8,10 @@ v2 的目标是把 v1 的“功能原型 + 模板样例题库”替换为真正�
 
 | 里程碑 | 范围 | DoD | 验证命令 | 状态 |
 |---|---|---|---|---|
-| M1 来源合规与题源索引 | 建立近三年题源清单、授权状态、参考编号规范 | 每个 `sourceRef` 有年份、级别、科目、题号、来源类型、来源 URL 或私有材料编号；无原题原文进入 public/source bundle | `npm run validate:sources` | todo |
-| M2 题库数据模型 | 将题库改为显式 JSONL/JSON，不再运行时模板循环生成 | 每题含 `id`、`sourceRef`、`originality`、`stem`、`options`、`answer`、`explanation`、`qualityReview`；禁止 `prototype-template-sample` 进入正式题库 | `npm run validate:questions` | todo |
-| M3 1000 题原创改写流水线 | 批量生成候选题、去重、高差异检测、人工抽检清单 | >= 1000 道；每道绑定一个 `sourceRef`；题干相似度门禁通过；抽检样本 >= 10% | `npm run validate:quality` | todo |
-| M4 前端题源透明化 | 页面展示参考锚点和题库质量状态 | 每题详情显示“参考：年份-级别-科目-题号”；首页不再显示模板样例警告 | `npm run test:e2e` | todo |
+| M1 来源合规与题源索引 | 建立近三年题源清单、授权状态、参考编号规范 | 每个 `sourceRef` 有年份、级别、科目、题号、来源类型、来源 URL 或私有材料编号；无原题原文进入 public/source bundle | `npm run validate:sources` | done |
+| M2 题库数据模型 | 将题库改为显式 JSONL/JSON，不再运行时模板循环生成 | 每题含 `id`、`sourceRef`、`originality`、`stem`、`options`、`answer`、`explanation`、`qualityReview`；禁止 `prototype-template-sample` 进入正式题库 | `npm run validate:questions` | done |
+| M3 1000 题原创改写流水线 | 批量生成候选题、去重、高差异检测、人工抽检清单 | >= 1000 道；每道绑定一个 `sourceRef`；题干相似度门禁通过；抽检样本 >= 10% | `npm run validate:quality` | partial |
+| M4 前端题源透明化 | 页面展示参考锚点和题库质量状态 | 每题详情显示“参考：年份-级别-科目-题号”；首页不再显示模板样例警告 | `npm run test:e2e` | done |
 | M5 发布与回归 | 完整验证、提交、推送、Vercel 生产部署 | `npm run verify` 通过；线上 HTTP 200；v2 差异列表无未满足项 | `npm run verify`; `git push`; Vercel deploy | todo |
 
 ## 计划索引
@@ -54,4 +54,5 @@ SWEXAM-2025-MIDDLE-POLICY-MULTIPLE-042
 ## 差异列表
 
 - v1 现有 1080 道模板样例题必须整体退出“正式题库”口径。
-- v2 需要新增 source/quality 校验脚本后才能开始批量入题。
+- 已生成 960 个参考锚点和 1000 道显式候选题，题库已从运行时模板切换为 `data/questions/questions.jsonl`。
+- 仍未完成人工审定和 10% 抽检，因此当前状态是“候选题库”，不是“正式备考题库”。

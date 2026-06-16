@@ -1,9 +1,16 @@
-import { QUESTION_BANK } from "../src/data/questionBank.js";
+import { readFileSync } from "node:fs";
+
+const QUESTION_BANK = readFileSync("data/questions/questions.jsonl", "utf8")
+  .trim()
+  .split(/\r?\n/)
+  .filter(Boolean)
+  .map((line) => JSON.parse(line));
 
 const errors = [];
 const ids = new Set();
 const requiredFields = [
   "id",
+  "sourceRef",
   "level",
   "subject",
   "type",
