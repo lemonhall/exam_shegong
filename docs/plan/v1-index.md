@@ -14,7 +14,7 @@ v1 目标是交付一个可部署到 Vercel 的纯静态题库站。题库本身
 | M2 题库与核心引擎 | 1000+ 原创仿真题、组卷、判分、本地状态 | 题量 >= 1000；id 唯一；单选/多选存在；单元测试全绿 | `npm run validate:questions`; `npm run test:unit` | done |
 | M3 静态 UI 与 E2E | 首页、练习、模拟考试、错题、收藏 | 构建成功；E2E 覆盖首页、答题、错题入口 | `npm run build`; `npm run test:e2e` | done |
 | M4 收尾 | 回顾差异、提交、推送、部署、通知 | 文档同步；无乱码；git commit 成功；push 成功；Vercel 生产部署 HTTP 200 | `git status --porcelain=v1`; `git push`; `Invoke-WebRequest https://examshegong.vercel.app` | done |
-| M5 质量边界止损 | 题库模板样例边界、ECN、线上文案修正 | 页面显式说明 v1 题库为模板样例；测试锁定元数据质量状态；生产重新部署 HTTP 200 | `npm run verify`; `git push`; Vercel deploy | doing |
+| M5 质量边界止损 | 题库模板样例边界、ECN、线上文案修正 | 页面显式说明 v1 题库为模板样例；测试锁定元数据质量状态；生产重新部署 HTTP 200 | `npm run verify`; `git push`; Vercel deploy | done |
 
 ## 计划索引
 
@@ -45,6 +45,7 @@ v1 目标是交付一个可部署到 Vercel 的纯静态题库站。题库本身
 - 乱码特征扫描无命中，覆盖 `docs`、`src`、`tests`、入口文件、脚本和配置文件。
 - Vercel 生产部署完成，生产地址为 `https://examshegong.vercel.app`，线上请求 HTTP 200。
 - ECN-0001 已将 v1 题库口径修正为“功能原型 + 模板样例题库”，不再按正式备考题库宣称。
+- 质量边界止损已重新部署到 `https://exam.lemonhall.me`，线上 HTML 返回 HTTP 200，JS bundle 包含“当前为功能原型”文案。
 
 ### 未满足
 
