@@ -13,7 +13,7 @@ v1 目标是交付一个可部署到 Vercel 的纯静态题库站。题库本身
 | M1 文档与架构 | PRD、v1 计划、文件边界 | PRD 含 Req ID；计划每条需求可追溯；DoD 均可二元判定 | `git diff --text -- docs/prd docs/plan` | done |
 | M2 题库与核心引擎 | 1000+ 原创仿真题、组卷、判分、本地状态 | 题量 >= 1000；id 唯一；单选/多选存在；单元测试全绿 | `npm run validate:questions`; `npm run test:unit` | done |
 | M3 静态 UI 与 E2E | 首页、练习、模拟考试、错题、收藏 | 构建成功；E2E 覆盖首页、答题、错题入口 | `npm run build`; `npm run test:e2e` | done |
-| M4 收尾 | 回顾差异、提交、推送、通知 | 文档同步；无乱码；git commit 成功；push 成功或记录失败原因 | `git status --porcelain=v1`; `git push` | done |
+| M4 收尾 | 回顾差异、提交、推送、部署、通知 | 文档同步；无乱码；git commit 成功；push 成功；Vercel 生产部署 HTTP 200 | `git status --porcelain=v1`; `git push`; `Invoke-WebRequest https://examshegong.vercel.app` | done |
 
 ## 计划索引
 
@@ -42,10 +42,11 @@ v1 目标是交付一个可部署到 Vercel 的纯静态题库站。题库本身
 - 组卷、判分、错题、收藏和 localStorage 状态由 11 个单元测试覆盖，`npm run test:unit` exit code 0。
 - 首页、模拟答题、错题入口由 Playwright 覆盖，`npm run test:e2e` exit code 0。
 - 乱码特征扫描无命中，覆盖 `docs`、`src`、`tests`、入口文件、脚本和配置文件。
+- Vercel 生产部署完成，生产地址为 `https://examshegong.vercel.app`，线上请求 HTTP 200。
 
 ### 未满足
 
-- 远端推送未完成。`git push` 已执行并失败，原因是当前仓库没有配置 push destination；需后续添加 remote 后再推送。
+暂无。
 
 ### 新增发现
 
